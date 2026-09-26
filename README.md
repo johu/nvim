@@ -374,7 +374,9 @@ feature; no plugin required.
 
 - **Harpoon 2** for fast file jumping with Alt+hjkl shortcuts, using a small
   in-repo compatibility layer instead of `plenary.nvim`
-- **mini.files** for file explorer with `-` keymap
+- **mini.files** for an editable file explorer with `-` keymap; it also
+  replaces Neovim's native read-only `dir` browser when editing a directory
+  (`nvim .`, `:e some/dir`), and netrw is no longer configured
 - **fzf-lua** for fuzzy find across files, buffers, git, diagnostics, and more
 
 ### Search and Replace
