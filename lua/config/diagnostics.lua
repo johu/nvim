@@ -22,8 +22,11 @@ vim.fn.sign_define('DapBreakpoint', {
 })
 
 vim.diagnostic.config {
-  -- Virtual lines only for the cursor line; other lines use virtual_text
-  virtual_lines = { current_line = true },
+  -- Virtual lines only for the cursor line; other lines use virtual_text.
+  -- Wrap virtual lines wider than the window onto extra rows instead of
+  -- horizontally scrolling them (the 'auto' default scrolls when 'wrap' is off,
+  -- which it is globally).
+  virtual_lines = { current_line = true, overflow = 'wrap' },
 
   severity_sort = true,
   float = { border = 'rounded', source = 'if_many' },
