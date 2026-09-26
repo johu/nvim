@@ -53,7 +53,6 @@ opt.swapfile = false
 opt.undofile = true
 opt.undolevels = 10000
 opt.ttimeoutlen = 0
-opt.autoread = true
 -- opt.autowrite = true
 
 -- behavior
