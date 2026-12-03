@@ -441,7 +441,9 @@ local function search_count_section()
   end
 
   local ok, result = pcall(vim.fn.searchcount, { maxcount = 0 })
-  if not ok or not result or result.total == 0 then
+  -- searchcount() returns an empty dict when there is no valid search state
+  -- (e.g. the vim.pack confirmation buffer), so check the fields are numbers.
+  if not ok or type(result) ~= 'table' or type(result.total) ~= 'number' or type(result.current) ~= 'number' or result.total == 0 then
     return ''
   end
 
