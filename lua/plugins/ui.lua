@@ -1,22 +1,25 @@
 local gh = require('vim-pack').gh
 
 -- tiny-cmdline keeps the command line usable with cmdheight=0.
-vim.pack.add {
-  {
-    src = gh 'rachartier/tiny-cmdline.nvim',
-    config = function()
-      vim.o.cmdheight = 0
-      local tiny_cmdline = require 'tiny-cmdline'
-      tiny_cmdline.setup {
-        native_types = {},
-        title = {
-          enabled = true,
-        },
-        on_reposition = tiny_cmdline.adapters.blink,
-      }
-    end,
+vim.pack.add { { src = gh 'rachartier/tiny-cmdline.nvim' } }
+
+vim.o.cmdheight = 0
+local tiny_cmdline = require 'tiny-cmdline'
+tiny_cmdline.setup {
+  native_types = {},
+  title = {
+    enabled = true,
   },
+  on_reposition = tiny_cmdline.adapters.blink,
 }
+
+-- MsgArea has no background, so the inner window differed from the
+-- border/padding; use the float background everywhere.
+local function set_cmdline_hl()
+  vim.api.nvim_set_hl(0, 'TinyCmdlineNormal', { link = 'NormalFloat' })
+end
+set_cmdline_hl()
+vim.api.nvim_create_autocmd('ColorScheme', { callback = set_cmdline_hl })
 
 require('mini.notify').setup {
   -- LSP progress is shown by config.progress via ui2 instead.
