@@ -3,6 +3,21 @@
 A minimal Neovim configuration built from scratch. Prioritizes native
 Neovim features over plugins.
 
+![Startup dashboard](docs/screenshots/dashboard.jpg)
+
+## Screenshots
+
+Editing Go with `gopls`, shown in a terminal with a transparent
+background.
+
+![Editor with diagnostics, statusline and tabline](docs/screenshots/editor.jpg)
+
+| Completion (blink.cmp) | Live grep (fzf-lua) |
+| --- | --- |
+| ![Completion with docs popup](docs/screenshots/completion.jpg) | ![Live grep with preview](docs/screenshots/picker.jpg) |
+
+![Leader key hints (mini.clue)](docs/screenshots/clue.jpg)
+
 ## Requirements
 
 - [mise](https://mise.jdx.dev/) (installs pinned Neovim and StyLua versions)
@@ -77,6 +92,8 @@ lua/
     syntax.lua       # Tree-sitter and autotag support
     ui.lua           # mini.clue, tabline, notifications, and cmdline
     util.lua         # session workflow helpers
+docs/
+  screenshots/       # Images used by this README
 tests/
   smoke.lua          # headless core configuration smoke test
   plugins.lua        # installed plugin and LSP integration test
