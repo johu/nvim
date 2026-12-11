@@ -14,6 +14,7 @@ Read the relevant guide before working in that area:
 | Add, remove, or configure plugins via `vim.pack`   | [.agents/instructions/plugins.md](.agents/instructions/plugins.md)                   |
 | Write or refactor Lua code                         | [.agents/instructions/coding-standards.md](.agents/instructions/coding-standards.md) |
 | Commit changes or review agent conduct             | [.agents/instructions/contributing.md](.agents/instructions/contributing.md)         |
+| Upgrade to a new major Neovim release              | [.agents/instructions/neovim-upgrades.md](.agents/instructions/neovim-upgrades.md)   |
 
 Before handing off, run the smoke or plugin tests relevant to the change (see
 the coding-standards or plugins guide) and check whether `AGENTS.md` or
