@@ -108,13 +108,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.b[event.buf].lsp_document_highlight = true
 
       vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-        buffer = event.buf,
+        buf = event.buf,
         group = lsp_highlight_group,
         callback = vim.lsp.buf.document_highlight,
       })
 
       vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-        buffer = event.buf,
+        buf = event.buf,
         group = lsp_highlight_group,
         callback = vim.lsp.buf.clear_references,
       })
@@ -145,7 +145,7 @@ vim.api.nvim_create_autocmd('LspDetach', {
       end
 
       vim.lsp.util.buf_clear_references(event.buf)
-      vim.api.nvim_clear_autocmds { group = lsp_highlight_group, buffer = event.buf }
+      vim.api.nvim_clear_autocmds { group = lsp_highlight_group, buf = event.buf }
       vim.b[event.buf].lsp_document_highlight = nil
     end)
   end,
